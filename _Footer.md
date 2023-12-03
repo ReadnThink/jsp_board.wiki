@@ -27,10 +27,41 @@ Jsp : HTMP에 특화
   - input : 한줄만 받는다.
   - textarea : 여러줄 받는다.
 
-## tip
+## 배운점
 - Form으로 전송할때는 Servlet doPost를 상속받아 doGet을 사용해야 한다. (25강?) 
    - Form으로 Post전송을 해야 바디값을 받을 수 있음
 ![image](https://github.com/ReadnThink/jsp_board/assets/103480627/c21edfa4-fba4-4d93-93a5-612e878376fe)
 
 - 매번 DB연결하고 닫는게 너무 불편하다 다른 방법이 없나...?
 - 매번 객체를 new하고 있다 즉, DI를 하지 않고 있다. 
+- WEB-INF는 jsp파일의 보안을 높여준다?
+   - 사용자가 URL로 접근이 가능하기 떄문이다. ex?) article/modiy.jsp
+   - WEB-INF는 URL접근이 불가능하다.
+
+SQL 프로시저로 대량 insert
+```sql
+CREATE Table article (
+                         id bigint(20) not null auto_increment,
+                         createDate datetime not null,
+                         updateDate datetime not null,
+                         title varchar(200) not null,
+                         content longtext not null,
+                         primary key(id)
+);
+
+-- while문 
+DROP procedure IF EXISTS `loopInsert`;
+DELIMITER $$
+CREATE PROCEDURE loopInsert()
+BEGIN
+	DECLARE i INT DEFAULT 1;
+    WHILE (i<=1000) 
+    DO
+		INSERT INTO article(createDate, updateDate, title, content) 
+        VALUES(now(),now(), CONCAT('제목-', i), CONCAT('내용-',i));
+	SET i=i+1;
+END WHILE;
+END $$
+DELIMITER ;
+CALL loopInsert();
+``` 
