@@ -23,3 +23,9 @@ Jsp : HTMP에 특화
 # 태그
 - <% 코드 %> : 자바 모드
 - <%= {변수} %> : 치환
+- form : post전송시사용
+  - input : 한줄만 받는다.
+  - textarea : 여러줄 받는다.
+
+## tip
+- Form으로 전송할때는 Servlet doPost를 상속받아 doGet을 사용해야 한다.
