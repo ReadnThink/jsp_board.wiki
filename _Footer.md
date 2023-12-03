@@ -28,4 +28,6 @@ Jsp : HTMP에 특화
   - textarea : 여러줄 받는다.
 
 ## tip
-- Form으로 전송할때는 Servlet doPost를 상속받아 doGet을 사용해야 한다.
+- Form으로 전송할때는 Servlet doPost를 상속받아 doGet을 사용해야 한다. (25강?) 
+   - Form으로 Post전송을 해야 바디값을 받을 수 있음
+![image](https://github.com/ReadnThink/jsp_board/assets/103480627/c21edfa4-fba4-4d93-93a5-612e878376fe)
