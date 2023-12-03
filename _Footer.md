@@ -1,3 +1,8 @@
+Emmet을 알게됨!
+```HTML
+div{$}*10 + tab
+```
+
 # 모델
 서블릿 : Java코드에 특화
 Jsp : HTMP에 특화
