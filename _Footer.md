@@ -75,3 +75,20 @@ END $$
 DELIMITER ;
 CALL loopInsert();
 ``` 
+
+[location.href 와 location.replace() 의 차이](https://blogpack.tistory.com/592)
+- location.replace() : 뒤로가기 흔적은 남기지 않음
+- location.href = '' : 뒤로가기 흔적을 남김
+
+
+항목 | location.href | location.replace()
+-- | -- | --
+타입 | 속성 | 메써드(함수)
+웹브라우저 히스토리 | 저장됨 | 저장안됨
+브라우저 뒤로가기 | "location.href" 를 호출한 페이지로 이동 | 웹브라우저 히스토리에 있는 가장 최근 이전 페이지로 이동.뒤로가기로 "location.replace()" 를 호출한 페이지로 갈 수 없음.
+사용방법 | location.href = 'page.html'; | location.replace('page.html');
+용도 | URL을 이동하는 대부분의 경우에 사용 | 뒤로가기로 이전 페이지로 가는 것을 차단하거나, 방문 히스토리를 남기지 않아야 하는 경우에만 사용.
+
+
+
+
