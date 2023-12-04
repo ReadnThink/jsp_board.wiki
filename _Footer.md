@@ -38,17 +38,17 @@ Jsp : HTMP에 특화
   - textarea : 여러줄 받는다.
 
 ## 배운점
-- Form으로 전송할때는 Servlet doPost를 상속받아 doGet을 사용해야 한다. (25강?) 
-   - Form으로 Post전송을 해야 바디값을 받을 수 있음
+### Form으로 전송할때는 Servlet doPost를 상속받아 doGet을 사용해야 한다. (25강?) 
+- Form으로 Post전송을 해야 바디값을 받을 수 있음
 ![image](https://github.com/ReadnThink/jsp_board/assets/103480627/c21edfa4-fba4-4d93-93a5-612e878376fe)
 
-- 매번 DB연결하고 닫는게 너무 불편하다 다른 방법이 없나...?
-- 매번 객체를 new하고 있다 즉, DI를 하지 않고 있다. 
-- WEB-INF는 jsp파일의 보안을 높여준다?
+### 매번 DB연결하고 닫는게 너무 불편하다 다른 방법이 없나...?
+### 매번 객체를 new하고 있다 즉, DI를 하지 않고 있다. 
+### WEB-INF는 jsp파일의 보안을 높여준다?
    - 사용자가 URL로 접근이 가능하기 떄문이다. ex?) article/modiy.jsp
    - WEB-INF는 URL접근이 불가능하다.
 
-SQL 프로시저로 대량 insert
+### SQL 프로시저로 대량 insert
 ```sql
 CREATE Table article (
                          id bigint(20) not null auto_increment,
@@ -76,7 +76,7 @@ DELIMITER ;
 CALL loopInsert();
 ``` 
 
-[location.href 와 location.replace() 의 차이](https://blogpack.tistory.com/592)
+### [location.href 와 location.replace() 의 차이](https://blogpack.tistory.com/592)
 - location.replace() : 뒤로가기 흔적은 남기지 않음
 - location.href = '' : 뒤로가기 흔적을 남김
 
@@ -89,6 +89,14 @@ CALL loopInsert();
 사용방법 | location.href = 'page.html'; | location.replace('page.html');
 용도 | URL을 이동하는 대부분의 경우에 사용 | 뒤로가기로 이전 페이지로 가는 것을 차단하거나, 방문 히스토리를 남기지 않아야 하는 경우에만 사용.
 
+### [[JSP] forward와 sendRedirect의 차이](https://mangobab.tistory.com/16)
 
+forward 방식 | sendRedirect 방식
+-- | --
+JSP 액션 태그이다. | JSP 내장 객체이다. (response)
+HttpServletRequest, HttpServletResponse 요청 정보가 유지된다. | (Servlet초기화) 새로운 요청이 수행된다.
+URL이 변화하지 않는다. | URL이 변화한다.
+객체를 재사용한다. | 객체를 재사용하지 않는다. (새로운 요청)
+시스템 변화가 생기지않는 요청에 적합 (검색 등의 단순 조회) | 시스템 변화가 생기는 요청에 적합 (로그인, 글쓰기 등)
 
 
