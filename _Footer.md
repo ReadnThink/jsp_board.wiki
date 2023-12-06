@@ -27,8 +27,9 @@ Jsp : HTMP에 특화
 화면 : Jsp
 
 ## FrontController (디스패처 서블릿) 도입
-하나의 입구로 URI를 컨트롤하여 공통로직을 만들고 간편하게 구현
-- URI를 분석하여 해당 Controller에 전
+- 최전방에서 HTTP 프로토콜로 들어오는 모든 요청을 받아 적합한 컨트롤러에 위임하는 프론트 컨트롤러
+- URI를 분석하여 해당 Controller에 전송
+- 공통 작업 (세션, DB 커넥션 등 DispacherServlet에서 진행하여 중복코드를 제거할 수 있다.)
 
 # Jsp 내장 객체
 - request
